@@ -5,3 +5,4 @@ Let us know here! It’s interesting to see what features others have come up wi
 * [hub.me](https://github.com/zenorocha/hub.me) ([source](https://github.com/zenorocha/hub.me/blob/master/scripts/hub.me.js))
 * [jQuery.awesomeCloud](https://github.com/indyarmy/jQuery.awesomeCloud.plugin) ([source](https://github.com/indyarmy/jQuery.awesomeCloud.plugin/blob/master/jquery.awesomeCloud-0.2.js))
 * [Scorecard](https://github.com/dmondark/scorecard) ([source](https://github.com/dmondark/scorecard/blob/master/src/jquery-scorecard.coffee))
+* [Uleve Slider](https://github.com/ultraleve/uleve-slider) ([source](https://github.com/ultraleve/uleve-slider/blob/master/uleve-slider.js))
