@@ -8,3 +8,4 @@ Let us know here! It’s interesting to see what features others have come up wi
 * [Stellar.js](http://markdalgleish.com/projects/stellar.js/) ([source](https://github.com/markdalgleish/stellar.js/blob/master/jquery.stellar.js))
 * [Uleve Slider](https://github.com/ultraleve/uleve-slider) ([source](https://github.com/ultraleve/uleve-slider/blob/master/uleve-slider.js))
 * [jQuery.prettyCheckable](https://github.com/arthurgouveia/prettyCheckable) ([source](https://github.com/arthurgouveia/prettyCheckable/blob/master/prettyCheckable.js))
+* [jQuery.ascensor](https://github.com/kirkas/Ascensor.js) ([source](https://github.com/kirkas/Ascensor.js/blob/master/jquery.ascensor.js))
