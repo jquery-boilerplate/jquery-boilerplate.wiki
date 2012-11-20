@@ -12,9 +12,7 @@ To write a jQuery plugin, start by adding a new function property to the jQuery.
 
 ```javascript
 jQuery.fn.myPlugin = function() {
-  
   // Do your awesome plugin stuff here
-  	
 };
 ```
 
@@ -23,9 +21,7 @@ But wait! Where's my awesome dollar sign that I know and love? It's still there,
 ```javascript
 (function( $ ) {
   $.fn.myPlugin = function() {
-  
     // Do your awesome plugin stuff here
-
   };
 })( jQuery );
 ```
@@ -41,9 +37,7 @@ Window is passed through as local variables rather than globals as this (slightl
 ```javascript
 ;(function ( $, window, undefined ) {
   $.fn.myPlugin = function() {
-  
     // Do your awesome plugin stuff here
-
   };
 }(jQuery, window));
 ```
