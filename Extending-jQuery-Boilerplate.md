@@ -1,4 +1,4 @@
-# Allow access to public prototype methods
+## Allow access to public prototype methods
 
 A really useful feature is the ability to remove instances of the plugin via the 'destroy' method, e.g. You use $.myPlugin('destroy') and it calls your internal 'destroy' method, so you can do some necessary clean-up, then removes the instance from the data.
 
