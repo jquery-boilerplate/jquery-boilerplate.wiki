@@ -1,6 +1,10 @@
 # How did we get here?
 
-So you got in this repository and you are thinking about using this boilerplate that we came up with. Great! Extending jQuery with plugins and methods is very powerful and can save you and your peers a lot of development time by abstracting your most clever functions into plugins. This guide adapted from [jQuery Plugins/Authoring](http://docs.jquery.com/Plugins/Authoring) will outline the basics, best practices, and common pitfalls to watch out for as you begin writing your plugin.
+So you got in this repository and you are thinking about using this boilerplate that we came up with. Great! 
+
+Extending jQuery with plugins and methods is very powerful and can save you and your peers a lot of development time by abstracting your most clever functions into plugins. 
+
+This guide adapted from [jQuery Plugins/Authoring](http://docs.jquery.com/Plugins/Authoring) will outline the basics, best practices, and common pitfalls to watch out for as you begin writing your plugin.
 
 ## Getting Started
 
