@@ -1,5 +1,7 @@
 # How did we get here?
 
+So you got in this repository and you are thinking about using this boilerplate that we came up with. Great! Extending jQuery with plugins and methods is very powerful and can save you and your peers a lot of development time by abstracting your most clever functions into plugins. This guide adapted from (jQuery Plugins/Authoring)[http://docs.jquery.com/Plugins/Authoring] will outline the basics, best practices, and common pitfalls to watch out for as you begin writing your plugin.
+
 ## Getting Started
 
 To write a jQuery plugin, start by adding a new function property to the jQuery.fn object where the name of the property is the name of your plugin:
@@ -41,5 +43,3 @@ Window is passed through as local variables rather than globals as this (slightl
   };
 }(jQuery, window));
 ```
-
-*Based on [jQuery Plugins/Authoring](http://docs.jquery.com/Plugins/Authoring).*
