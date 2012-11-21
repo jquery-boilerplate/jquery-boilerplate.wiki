@@ -32,9 +32,9 @@ Ah, that's better. Now within that closure, we can use the dollar sign in place 
 
 Let's add a semi-colon before function invocation as a safety net against concatenated scripts and/or other plugins which may not be closed properly.
 
-Undefined is used here as the undefined global variable in ECMAScript 3 is mutable (ie. it can be changed by someone else). undefined isn't really being passed in so we can ensure the value of it is truly undefined. In ES5, undefined can no longer be modified.
+Also, can see that `undefined` is used here as the undefined global variable in ECMAScript 3 is mutable (ie. it can be changed by someone else). Undefined isn't really being passed in so we can ensure the value of it is truly undefined. In ES5, undefined can no longer be modified.
 
-Window is passed through as local variables rather than globals as this (slightly) quickens the resolution process and can be more efficiently minified (especially when both are regularly referenced in your plugin).
+And `window` is passed through as local variables rather than globals as this (slightly) quickens the resolution process and can be more efficiently minified (especially when both are regularly referenced in your plugin).
 
 ```javascript
 ;(function ( $, window, undefined ) {
