@@ -1,5 +1,7 @@
 # How did we get here?
 
+> **Attention:** This is not finished yet, so if you want to help, go ahead and change this.
+
 So you got in this repository and you are thinking about using this boilerplate that we came up with. Great! 
 
 Extending jQuery with plugins and methods is very powerful and can save you and your peers a lot of development time by abstracting your most clever functions into plugins. 
