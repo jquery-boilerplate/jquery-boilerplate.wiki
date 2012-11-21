@@ -6,11 +6,11 @@ So you got in this repository and you are thinking about using this boilerplate 
 
 Extending jQuery with plugins and methods is very powerful and can save you and your peers a lot of development time by abstracting your most clever functions into plugins. 
 
-This guide, adapted from [jQuery Plugins/Authoring](http://docs.jquery.com/Plugins/Authoring), will outline the basics, best practices, and common pitfalls to watch out for as you begin writing your plugin.
+[This guide](https://github.com/zenorocha/jquery-boilerplate/wiki/How-did-we-get-here%3F/), adapted from [jQuery Plugins/Authoring](http://docs.jquery.com/Plugins/Authoring), will outline the basics, best practices, and common pitfalls to watch out for as you begin writing your plugin.
 
 ## Getting Started
 
-To write a jQuery plugin, start by adding a new function property to the jQuery.fn object where the name of the property is the name of your plugin:
+To write a jQuery plugin, start by adding a new function property to the `jQuery.fn` object where the name of the property is the name of your plugin:
 
 ```javascript
 jQuery.fn.myPlugin = function() {
@@ -32,7 +32,7 @@ Ah, that's better. Now within that closure, we can use the dollar sign in place 
 
 Let's add a semi-colon before function invocation as a safety net against concatenated scripts and/or other plugins which may not be closed properly.
 
-Also, can see that `undefined` is used here as the undefined global variable in ECMAScript 3 is mutable (ie. it can be changed by someone else). Undefined isn't really being passed in so we can ensure the value of it is truly undefined. In ES5, undefined can no longer be modified.
+Also, you can see that `undefined` is used here as the undefined global variable in ECMAScript 3 is mutable (ie. it can be changed by someone else). Undefined isn't really being passed in so we can ensure the value of it is truly undefined. In ES5, undefined can no longer be modified.
 
 And `window` is passed through as local variables rather than globals as this (slightly) quickens the resolution process and can be more efficiently minified (especially when both are regularly referenced in your plugin).
 
