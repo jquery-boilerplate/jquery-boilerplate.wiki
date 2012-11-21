@@ -43,3 +43,28 @@ And `window` will be passed through as local variables rather than globals as th
   };
 }(jQuery, window));
 ```
+
+## Context
+
+Now that we have our shell we can start writing our actual plugin code. But before we do that, I'd like to say a word about context. In the immediate scope of the plugin function, the this keyword refers to the jQuery object the plugin was invoked on. This is a common slip up due to the fact that in other instances where jQuery accepts a callback, the this keyword refers to the native DOM element. This often leads to developers unnecessarily wrapping the this keyword (again) in the jQuery function.
+
+```javascript
+(function( $ ){
+
+  $.fn.myPlugin = function() {
+  
+    // there's no need to do $(this) because
+    // "this" is already a jquery object
+
+    // $(this) would be the same as $($('#element'));
+        
+    this.fadeIn('normal', function(){
+
+      // the this keyword is a DOM element
+
+    });
+
+  };
+})( jQuery );
+$('#element').myPlugin();
+```
