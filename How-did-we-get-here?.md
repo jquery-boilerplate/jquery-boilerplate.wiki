@@ -71,3 +71,104 @@ Now that we have our shell we can start writing our actual plugin code. But befo
 ```
 $('#element').myPlugin();
 ```
+
+## The Basics
+
+Now that we understand the context of jQuery plugins, let's write a plugin that actually does something.
+
+```javascript
+(function( $ ){
+
+  $.fn.maxHeight = function() {
+  
+    var max = 0;
+
+    this.each(function() {
+      max = Math.max( max, $(this).height() );
+    });
+
+    return max;
+  };
+})( jQuery );
+```
+
+```javascript
+var tallest = $('div').maxHeight(); // Returns the height of the tallest div
+```
+
+This is a simple plugin that leverages `.height()` to return the height of the tallest div in the page.
+
+## Maintaining Chainability
+
+The previous example returns an integer value of the tallest div on the page, but often times the intent of a plugin is simply modify the collection of elements in some way, and pass them along to the next method in the chain. This is the beauty of jQuery's design and is one of the reasons jQuery is so popular. So to maintain chainability in a plugin, you must make sure your plugin returns the `this` keyword.
+
+```javascript
+(function( $ ){
+
+  $.fn.lockDimensions = function( type ) {  
+
+    return this.each(function() {
+
+      var $this = $(this);
+
+      if ( !type || type == 'width' ) {
+        $this.width( $this.width() );
+      }
+
+      if ( !type || type == 'height' ) {
+        $this.height( $this.height() );
+      }
+
+    });
+
+  };
+})( jQuery );
+```
+
+```javascript
+$('div').lockDimensions('width').css('color', 'red');
+```
+
+Because the plugin returns the this keyword in its immediate scope, it maintains chainability and the jQuery collection can continue to be manipulated by jQuery methods, such as `.css`. So if your plugin doesn't return an intrinsic value, you should always return the this keyword in the immediate scope of the plugin function. Also, as you might assume, arguments you pass in your plugin invocation get passed to the immediate scope of the plugin function. So in the previous example, the string 'width' becomes the type argument for the plugin function.
+
+## Defaults and Options
+
+For more complex and customizable plugins that provide many options, it's a best practice to have default settings that can get extended (using $.extend) when the plugin is invoked. So instead of calling a plugin with a large number of arguments, you can call it with one argument which is an object literal of the settings you would like to override. Here's how you do it.
+
+```javascript
+(function( $ ){
+
+  $.fn.tooltip = function( options ) {  
+
+    // Create some defaults, extending them with any options that were provided
+    var settings = $.extend( {
+      'location'         : 'top',
+      'background-color' : 'blue'
+    }, options);
+
+    return this.each(function() {        
+
+      // Tooltip plugin code here
+
+    });
+
+  };
+})( jQuery );
+```
+
+```javascript
+$('div').tooltip({
+  'location' : 'left'
+});
+```
+
+In this example, after calling the tooltip plugin with the given options, the default location setting gets overridden to become `left`, while the background-color setting remains the default `blue`. So the final settings object ends up looking like this:
+
+```javascript
+{
+  'location'         : 'left',
+  'background-color' : 'blue'
+}
+```
+
+This is a great way to offer a highly configurable plugin without requiring the developer to define all available options.
