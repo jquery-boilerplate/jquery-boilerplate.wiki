@@ -65,7 +65,8 @@ Now that we have our shell we can start writing our actual plugin code. But befo
     });
 
   };
-})( jQuery );```
+})( jQuery );
+```
 
 ```
 $('#element').myPlugin();
