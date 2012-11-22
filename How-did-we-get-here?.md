@@ -170,3 +170,7 @@ In this example, after calling the tooltip plugin with the given options, the de
 ```
 
 This is a great way to offer a highly configurable plugin without requiring the developer to define all available options.
+
+## See also
+
+* [Extending jQuery Boilerplate](https://github.com/zenorocha/jquery-boilerplate/wiki/Extending-jQuery-Boilerplate)
