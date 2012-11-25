@@ -110,10 +110,9 @@ A really useful feature is the ability to remove instances of the plugin via the
                 }
             });
 
-            // If the earlier cached method don't gives a value back
-            // return the the method-function itself
-            // otherwise if the method returns a value return this
-            // to preserve chainability.
+            // If the earlier cached method
+            // gives a value back return the value,
+            // otherwise return this to preserve chainability.
             return returns !== undefined ? returns : this;
         }
     };
