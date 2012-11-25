@@ -86,7 +86,13 @@ A really useful feature is the ability to remove instances of the plugin via the
         // with an underscore or "contains" the `init`-function,
         // treat this as a call to a public method.
         } else if (typeof options === 'string' && options[0] !== '_' && options !== 'init') {
-            return this.each(function () {
+
+            // Cache the method call
+            // to make it possible
+            // to return a value
+            var returns;
+
+            this.each(function () {
                 var instance = $.data(this, 'plugin_' + pluginName);
 
                 // Tests that there's already a plugin-instance
@@ -95,7 +101,7 @@ A really useful feature is the ability to remove instances of the plugin via the
 
                     // Call the method of our plugin instance,
                     // and pass it the supplied arguments.
-                    instance[options].apply( instance, Array.prototype.slice.call( args, 1 ) );
+                    returns = instance[options].apply( instance, Array.prototype.slice.call( args, 1 ) );
                 }
 
                 // Allow instances to be destroyed via the 'destroy' method
@@ -103,6 +109,12 @@ A really useful feature is the ability to remove instances of the plugin via the
                   $.data(this, 'plugin_' + pluginName, null);
                 }
             });
+
+            // If the earlier cached method don't gives a value back
+            // return the the method-function itself
+            // otherwise if the method returns a value return this
+            // to preserve chainability.
+            return returns !== undefined ? returns : this;
         }
     };
 
