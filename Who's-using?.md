@@ -1,4 +1,3 @@
-
 ## Have you created a plugin from our boilerplate?
 
 Let us know here! It’s interesting to see what features others have come up with.
