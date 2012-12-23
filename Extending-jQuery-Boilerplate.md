@@ -16,7 +16,7 @@ A really useful feature is the ability to remove instances of the plugin via the
 
 // the semi-colon before function invocation is a safety net against concatenated
 // scripts and/or other plugins which may not be closed properly.
-;(function ( $, window, undefined ) {
+;(function ( $, window, document, undefined ) {
     
     // undefined is used here as the undefined global variable in ECMAScript 3 is
     // mutable (ie. it can be changed by someone else). undefined isn't really being
@@ -29,7 +29,6 @@ A really useful feature is the ability to remove instances of the plugin via the
 
     // Create the defaults once
     var pluginName = 'defaultPluginName',
-        document = window.document,
         defaults = {
             propertyName: "value"
         };
@@ -117,5 +116,5 @@ A really useful feature is the ability to remove instances of the plugin via the
         }
     };
 
-}(jQuery, window));
+}(jQuery, window, document));
 ```
