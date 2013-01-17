@@ -1,4 +1,4 @@
-## How to publish a plugin in jQuery Plugin Registry
+# How to publish a plugin in jQuery Plugin Registry
 
 After months under construction, the [new jQuery Plugin Registry](http://plugins.jquery.com/) finally arrived!
 
@@ -78,7 +78,7 @@ Again another simple step if you're already familiar with Git.
 
 Just need to create a tag with your plugin's version:
 
-```bash
+```shell
 git tag 0.1.0
 git push origin --tags
 ```
