@@ -32,7 +32,6 @@ Feel free to follow this sample:
   "maintainers": [
     {
       "name": "Addy Osmani",
-      "email": "addyo@google.com",
       "url": "https://github.com/addyosmani"
     }
   ],
