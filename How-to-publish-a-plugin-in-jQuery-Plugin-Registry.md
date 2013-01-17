@@ -78,7 +78,7 @@ Again another simple step if you're already familiar with Git.
 
 Just need to create a tag with your plugin's version:
 
-```git
+```bash
 git tag 0.1.0
 git push origin --tags
 ```
