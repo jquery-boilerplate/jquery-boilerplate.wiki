@@ -85,7 +85,7 @@ git push origin --tags
 
 If you did all the steps in the right way, now you can see your plugin there \o/
 
-Sempre que for atualizar seu plugin, basta publicar uma nova tag.
+Whenever you want to update your plugin, just publish a new tag.
 
 ## Troubles?
 
