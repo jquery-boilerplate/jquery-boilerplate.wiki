@@ -1,8 +1,8 @@
 # How to publish a plugin in jQuery Plugin Registry
 
-After months under construction, the [new jQuery Plugin Registry](http://plugins.jquery.com/) finally arrived!
+After months under construction, the [new jQuery Plugin Registry](http://plugins.jquery.com/) has finally arrived!
 
-A lot of things changed for those who already published jQuery plugins there, so this guide will teach you how to do it.
+Quite a few things have changed (for those who previously published jQuery plugins there) so this guide will show you how to do it.
 
 ## Step 0 - Create a plugin
 
