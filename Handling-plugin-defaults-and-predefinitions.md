@@ -1,4 +1,4 @@
-#Setting plugin defaults globally
+# Setting plugin defaults globally
 
 Sometimes it could be useful to set the plugin options globally, for all instances. The [highly configurable](https://github.com/jquery-boilerplate/patterns/blob/master/patterns/jquery.highly-configurable.plugin.boilerplate.js)-Pattern already provides a way for doing this, but the API doesn't looks pretty nice.
 
