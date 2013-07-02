@@ -2,6 +2,7 @@
 
 ## Allow access to public prototype methods
 
+* This boilerplate will not use .each() for every method call, you should use .each() when you need
 * Allow re-init plugin, but only 1 instance will be created
 * A really useful feature is the ability to remove instances of the plugin via the `destroy` method, for example.
 
@@ -143,5 +144,10 @@ $('a').linkColor({
 });
 
 // Call the changeBG method
-$('a').linkColor('changeBG');
+$('a').linkColor('changeBG')
+    // chaining
+    .each(function () {
+        // call the get method href()
+        console.log( $(this).linkColor('href') );
+    });
 ```
