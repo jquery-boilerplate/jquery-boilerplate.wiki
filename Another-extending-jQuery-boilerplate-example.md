@@ -1,0 +1,143 @@
+# Extending jQuery Boilerplate
+
+## Allow access to public prototype methods
+
+* Allow re-init plugin, but only 1 instance will be created
+* A really useful feature is the ability to remove instances of the plugin via the `destroy` method, for example.
+
+```javascript
+/*
+ *  Project: 
+ *  Description: 
+ *  Author: 
+ *  License: 
+ */
+
+// the semi-colon before function invocation is a safety net against concatenated
+// scripts and/or other plugins which may not be closed properly.
+;(function ( $, window, document, undefined ) {
+    
+    // undefined is used here as the undefined global variable in ECMAScript 3 is
+    // mutable (ie. it can be changed by someone else). undefined isn't really being
+    // passed in so we can ensure the value of it is truly undefined. In ES5, undefined
+    // can no longer be modified.
+    
+    // window is passed through as local variable rather than global
+    // as this (slightly) quickens the resolution process and can be more efficiently
+    // minified (especially when both are regularly referenced in your plugin).
+
+    // Create the defaults once
+    var pluginName = "linkColor",
+        dataPlugin = "plugin_" + pluginName,
+        defaults = {
+            color: "black"
+        };
+
+    function privateMethod ( element ) {
+        console.log("private method");
+    }
+    
+    // The actual plugin constructor
+    function Plugin( element ) {
+        // Plugin initialization
+    }
+    
+    Plugin.prototype = {
+    
+        init: function ( element, options ) {
+
+            // extend options ( http://api.jquery.com/jQuery.extend/ )
+            this.options = $.extend( {}, defaults, options ) ;
+            
+            /*
+             * Place initialization logic here
+             *
+             * If you want to preserve element in Plugin,
+             * use `this.element = element;`
+             */
+            element.css('color', 'red');
+        },
+        
+        // public get method
+        href: function ( element ) {
+            return element.attr('href');
+        },
+        
+        // public chaining method
+        changeBG: function ( element ) {
+            var color = this.options['color'];
+            return element.each(function () {
+                // css() doesn't need .each(), here just for example
+                $(this).css('background', color);
+            });
+        },
+    }
+
+    /*
+     * Plugin wrapper, preventing against multiple instantiations and
+     * allowing any public function to be called via the jQuery plugin,
+     * e.g. $(element).defaultPluginName('functionName', arg1, arg2, ...)
+     */
+    $.fn[pluginName] = function ( arg ) {
+
+        var args, instance;
+        
+        // only allow the plugin to be instantiated once
+        if (! (this.data( dataPlugin ) instanceof Plugin) ) {
+
+            // if no instance, create one
+            this.data( dataPlugin, new Plugin( this ) );
+        }
+        
+        instance = this.data( dataPlugin );
+        
+        /*
+        // check if plugin instance is overwritten
+        if (! instance instanceof Plugin ) {
+            return this;
+        }
+        */
+        
+        // Is the first parameter an object (arg), or was omitted,
+        // call Plugin.init( arg )
+        if (typeof arg === 'undefined' || typeof arg === 'object') {
+            
+            if ( typeof instance['init'] === 'function' ) {
+                instance.init( this, arg );
+            }
+            
+        } else if (typeof arg === 'string') {
+            
+            // checks that the requested public method exists
+            if ( typeof instance[arg] === 'function' ) {
+                
+                // copy arguments & remove function name
+                args = Array.prototype.slice.call( arguments, 1 );
+                
+                // insert element
+                args.unshift( this );
+                
+                // call the method
+                return instance[arg].apply( instance, args );
+            }
+
+            // Allow instances to be destroyed via the 'destroy' method
+            if (options === 'destroy') {
+                this.data(dataPlugin, null);
+            }
+        }
+    };
+
+}(jQuery, window, document));
+```
+
+Now, you can use the plugin
+```javascript
+// Init plugin
+$('a').linkColor({
+    color: 'blue'
+});
+
+// Call the changeBG method
+$('a').linkColor('changeBG');
+```
