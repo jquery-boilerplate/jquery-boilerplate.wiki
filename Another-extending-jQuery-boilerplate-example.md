@@ -122,7 +122,7 @@
             }
 
             // Allow instances to be destroyed via the 'destroy' method
-            if (options === 'destroy') {
+            if (arg === 'destroy') {
                 this.data(dataPlugin, null);
             }
         }
