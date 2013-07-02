@@ -61,6 +61,11 @@
             element.css('color', 'red');
         },
         
+        destroy: function ( element ) {
+            // unset Plugin data instance
+            element.data( dataPlugin, null );
+        },
+        
         // public get method
         href: function ( element ) {
             return element.attr('href');
@@ -124,11 +129,6 @@
                 
                 // call the method
                 return instance[arg].apply( instance, args );
-            }
-
-            // Allow instances to be destroyed via the 'destroy' method
-            if (arg === 'destroy') {
-                this.data(dataPlugin, null);
             }
         }
     };
