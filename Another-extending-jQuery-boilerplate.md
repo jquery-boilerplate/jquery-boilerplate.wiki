@@ -93,7 +93,7 @@
         var args, instance;
         
         // only allow the plugin to be instantiated once
-        if (! (this.data( dataPlugin ) instanceof Plugin) ) {
+        if (!( this.data( dataPlugin ) instanceof Plugin )) {
 
             // if no instance, create one
             this.data( dataPlugin, new Plugin( this ) );
@@ -115,17 +115,19 @@
                 instance.init( arg );
             }
             
-        } else if (typeof arg === 'string') {
+        // checks that the requested public method exists
+        } else if ( typeof arg === 'string' && typeof instance[arg] === 'function' ) {
+        
+            // copy arguments & remove function name
+            args = Array.prototype.slice.call( arguments, 1 );
             
-            // checks that the requested public method exists
-            if ( typeof instance[arg] === 'function' ) {
-                
-                // copy arguments & remove function name
-                args = Array.prototype.slice.call( arguments, 1 );
-                
-                // call the method
-                return instance[arg].apply( instance, args );
-            }
+            // call the method
+            return instance[arg].apply( instance, args );
+            
+        } else {
+        
+            $.error('Method ' + arg + ' does not exist on jQuery.' + pluginName);
+            
         }
     };
 
@@ -200,13 +202,18 @@ A min version for using
                 instance.init( arg );
             }
         
-        } else if (typeof arg === 'string') {
+        } else if ( typeof arg === 'string' && typeof instance[arg] === 'function' ) {
         
-            if ( typeof instance[arg] === 'function' ) {
-                args = Array.prototype.slice.call( arguments, 1 );
-                return instance[arg].apply( instance, args );
-            }
+            // copy arguments & remove function name
+            args = Array.prototype.slice.call( arguments, 1 );
+            
+            // call the method
+            return instance[arg].apply( instance, args );
+            
+        } else {
         
+            $.error('Method ' + arg + ' does not exist on jQuery.' + pluginName);
+            
         }
     };
 
