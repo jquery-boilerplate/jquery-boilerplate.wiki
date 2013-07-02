@@ -39,7 +39,12 @@
     
     // The actual plugin constructor
     function Plugin( element ) {
-        // Plugin initialization
+        /*
+         * Plugin initialization
+         *
+         * If you want to preserve element in Plugin,
+         * use 'this.element = element;' here
+         */
     }
     
     Plugin.prototype = {
@@ -51,9 +56,6 @@
             
             /*
              * Place initialization logic here
-             *
-             * If you want to preserve element in Plugin,
-             * use `this.element = element;`
              */
             element.css('color', 'red');
         },
@@ -67,7 +69,7 @@
         changeBG: function ( element ) {
             var color = this.options['color'];
             return element.each(function () {
-                // css() doesn't need .each(), here just for example
+                // .css() doesn't need .each(), here just for example
                 $(this).css('background', color);
             });
         },
@@ -76,7 +78,7 @@
     /*
      * Plugin wrapper, preventing against multiple instantiations and
      * allowing any public function to be called via the jQuery plugin,
-     * e.g. $(element).defaultPluginName('functionName', arg1, arg2, ...)
+     * e.g. $(element).pluginName('functionName', arg1, arg2, ...)
      */
     $.fn[pluginName] = function ( arg ) {
 
@@ -92,6 +94,8 @@
         instance = this.data( dataPlugin );
         
         /*
+         * because instantiate will check plugin data type,
+         * so this can be ommit
         // check if plugin instance is overwritten
         if (! instance instanceof Plugin ) {
             return this;
