@@ -58,7 +58,7 @@
             /*
              * Place initialization logic here
              */
-            this.element.css('color', 'red');
+            this.element.css( 'color', 'red' );
         },
         
         destroy: function () {
@@ -68,7 +68,7 @@
         
         // public get method
         href: function () {
-            return this.element.attr('href');
+            return this.element.attr( 'href' );
         },
         
         // public chaining method
@@ -76,9 +76,9 @@
             color = color || this.options['color'];
             return this.element.each(function () {
                 // .css() doesn't need .each(), here just for example
-                $(this).css('background', color);
+                $(this).css( 'background', color );
             });
-        },
+        }
     }
 
     /*
@@ -104,15 +104,6 @@
          * using same Plugin instance, so element should set here
          */
         instance.element = this;
-        
-        /*
-         * because instantiate will check plugin data type,
-         * so this can be ommit
-        // check if plugin instance is overwritten
-        if (! instance instanceof Plugin ) {
-            return this;
-        }
-        */
         
         // Is the first parameter an object (arg), or was omitted,
         // call Plugin.init( arg )
