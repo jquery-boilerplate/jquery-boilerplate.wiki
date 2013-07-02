@@ -27,14 +27,15 @@
     // as this (slightly) quickens the resolution process and can be more efficiently
     // minified (especially when both are regularly referenced in your plugin).
 
-    // Create the defaults once
     var pluginName = "linkColor",
+        // the name of using in .data()
         dataPlugin = "plugin_" + pluginName,
+        // default options
         defaults = {
             color: "black"
         };
 
-    function privateMethod ( element ) {
+    function privateMethod () {
         console.log("private method");
     }
     
@@ -46,6 +47,7 @@
          * You already access element here
          * using this.element
          */
+         this.options = $.extend( {}, defaults );
     }
     
     Plugin.prototype = {
@@ -53,7 +55,7 @@
         init: function ( options ) {
 
             // extend options ( http://api.jquery.com/jQuery.extend/ )
-            this.options = $.extend( {}, defaults, options ) ;
+            $.extend( this.options, options );
             
             /*
              * Place initialization logic here
@@ -144,4 +146,69 @@ $('a').linkColor('changeBG')
         // call the get method href()
         console.log( $(this).linkColor('href') );
     });
+```
+
+A min version for using
+```javascript
+/*
+ *  Project: 
+ *  Description: 
+ *  Author: 
+ *  License: 
+ */
+
+;(function ( $, window, document, undefined ) {
+
+    var pluginName = "pluginName",
+        dataPlugin = "plugin_" + pluginName,
+        defaults = {};
+
+    function Plugin() {
+        this.options = $.extend( {}, defaults );
+    }
+    
+    Plugin.prototype = {
+    
+        init: function ( options ) {
+            $.extend( this.options, options );
+            // Plugin Init
+        },
+        
+        destroy: function () {
+            this.element.data( dataPlugin, null );
+        },
+        
+        method: function () {
+            // ...
+        }
+    }
+
+    $.fn[pluginName] = function ( arg ) {
+
+        var args, instance;
+        
+        if (! (this.data( dataPlugin ) instanceof Plugin) ) {
+            this.data( dataPlugin, new Plugin( this ) );
+        }
+        
+        instance = this.data( dataPlugin );
+        instance.element = this;
+        
+        if (typeof arg === 'undefined' || typeof arg === 'object') {
+        
+            if ( typeof instance['init'] === 'function' ) {
+                instance.init( arg );
+            }
+        
+        } else if (typeof arg === 'string') {
+        
+            if ( typeof instance[arg] === 'function' ) {
+                args = Array.prototype.slice.call( arguments, 1 );
+                return instance[arg].apply( instance, args );
+            }
+        
+        }
+    };
+
+}(jQuery, window, document));
 ```
