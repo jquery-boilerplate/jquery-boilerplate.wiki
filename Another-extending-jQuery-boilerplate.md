@@ -39,18 +39,18 @@
     }
     
     // The actual plugin constructor
-    function Plugin( element ) {
+    function Plugin() {
         /*
          * Plugin initialization
          *
-         * If you want to preserve element in Plugin,
-         * use 'this.element = element;' here
+         * You already access element here
+         * using this.element
          */
     }
     
     Plugin.prototype = {
     
-        init: function ( element, options ) {
+        init: function ( options ) {
 
             // extend options ( http://api.jquery.com/jQuery.extend/ )
             this.options = $.extend( {}, defaults, options ) ;
@@ -58,23 +58,23 @@
             /*
              * Place initialization logic here
              */
-            element.css('color', 'red');
+            this.element.css('color', 'red');
         },
         
-        destroy: function ( element ) {
+        destroy: function () {
             // unset Plugin data instance
-            element.data( dataPlugin, null );
+            this.element.data( dataPlugin, null );
         },
         
         // public get method
-        href: function ( element ) {
-            return element.attr('href');
+        href: function () {
+            return this.element.attr('href');
         },
         
         // public chaining method
-        changeBG: function ( element, color = null ) {
+        changeBG: function ( color = null ) {
             color = color || this.options['color'];
-            return element.each(function () {
+            return this.element.each(function () {
                 // .css() doesn't need .each(), here just for example
                 $(this).css('background', color);
             });
@@ -100,6 +100,12 @@
         instance = this.data( dataPlugin );
         
         /*
+         * because this boilerplate support multiple elements
+         * using same Plugin instance, so element should set here
+         */
+        instance.element = this;
+        
+        /*
          * because instantiate will check plugin data type,
          * so this can be ommit
         // check if plugin instance is overwritten
@@ -113,7 +119,7 @@
         if (typeof arg === 'undefined' || typeof arg === 'object') {
             
             if ( typeof instance['init'] === 'function' ) {
-                instance.init( this, arg );
+                instance.init( arg );
             }
             
         } else if (typeof arg === 'string') {
@@ -123,9 +129,6 @@
                 
                 // copy arguments & remove function name
                 args = Array.prototype.slice.call( arguments, 1 );
-                
-                // insert element
-                args.unshift( this );
                 
                 // call the method
                 return instance[arg].apply( instance, args );
