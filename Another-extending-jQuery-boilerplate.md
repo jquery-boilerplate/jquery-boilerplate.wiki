@@ -42,9 +42,9 @@
     // The actual plugin constructor
     function Plugin() {
         /*
-         * Plugin initialization
+         * Plugin instantiation
          *
-         * You already access element here
+         * You already can access element here
          * using this.element
          */
          this.options = $.extend( {}, defaults );
@@ -150,72 +150,9 @@ $('a').linkColor('changeBG')
     });
 ```
 
-A min version for using
+If you need independent Plugin instance per element
 ```javascript
-/*
- *  Project: 
- *  Description: 
- *  Author: 
- *  License: 
- */
-
-;(function ( $, window, document, undefined ) {
-
-    var pluginName = "pluginName",
-        dataPlugin = "plugin_" + pluginName,
-        defaults = {};
-
-    function Plugin() {
-        this.options = $.extend( {}, defaults );
-    }
-    
-    Plugin.prototype = {
-    
-        init: function ( options ) {
-            $.extend( this.options, options );
-            // Plugin Init
-        },
-        
-        destroy: function () {
-            this.element.data( dataPlugin, null );
-        },
-        
-        method: function () {
-            // ...
-        }
-    }
-
-    $.fn[pluginName] = function ( arg ) {
-
-        var args, instance;
-        
-        if (! (this.data( dataPlugin ) instanceof Plugin) ) {
-            this.data( dataPlugin, new Plugin( this ) );
-        }
-        
-        instance = this.data( dataPlugin );
-        instance.element = this;
-        
-        if (typeof arg === 'undefined' || typeof arg === 'object') {
-        
-            if ( typeof instance['init'] === 'function' ) {
-                instance.init( arg );
-            }
-        
-        } else if ( typeof arg === 'string' && typeof instance[arg] === 'function' ) {
-        
-            // copy arguments & remove function name
-            args = Array.prototype.slice.call( arguments, 1 );
-            
-            // call the method
-            return instance[arg].apply( instance, args );
-            
-        } else {
-        
-            $.error('Method ' + arg + ' does not exist on jQuery.' + pluginName);
-            
-        }
-    };
-
-}(jQuery, window, document));
+$('a').each(function () {
+    $(this).linkColor();
+});
 ```
