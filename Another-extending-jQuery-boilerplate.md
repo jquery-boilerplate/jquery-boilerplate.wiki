@@ -67,8 +67,8 @@
         },
         
         // public chaining method
-        changeBG: function ( element ) {
-            var color = this.options['color'];
+        changeBG: function ( element, color = null ) {
+            color = color || this.options['color'];
             return element.each(function () {
                 // .css() doesn't need .each(), here just for example
                 $(this).css('background', color);
