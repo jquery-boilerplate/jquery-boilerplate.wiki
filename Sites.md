@@ -12,3 +12,4 @@ Let us know here! It’s interesting to see what features others have come up wi
 * [charLimiter](http://abnersajr.github.com/charLimiter/) ([source](http://github.com/abnersajr/charLimiter/))
 * [jQuery Github](https://github.com/zenorocha/jquery-github) ([source](http://zenorocha.github.com/jquery-github/))
 * [Transe](https://github.com/yckart/jquery.transe.js) ([source](https://github.com/yckart/jquery.transe.js/blob/master/jquery.transe.js))
+* [jQuery RotatingNav](https://github.com/audreyr/rotatingnav) ([source] (https://github.com/audreyr/rotatingnav/blob/master/dist/jquery.rotatingnav.js))
