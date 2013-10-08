@@ -2,6 +2,8 @@
 
 > **Attention:** This is not finished yet, so if you want to help, go ahead and change this.
 
+**See also**: [http://jsfiddle.net/Qcbug/1/](http://jsfiddle.net/Qcbug/1/)
+
 ## Allow access to public prototype methods
 
 A really useful feature is the ability to remove instances of the plugin via the `destroy` method, for example.
