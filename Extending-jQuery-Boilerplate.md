@@ -2,7 +2,7 @@
 
 > **Attention:** This is not finished yet, so if you want to help, go ahead and change this.
 
-**See also**: [http://jsfiddle.net/Qcbug/1/](http://jsfiddle.net/Qcbug/1/)
+**See also**: [http://jsfiddle.net/Qcbug/2/](http://jsfiddle.net/Qcbug/2/)
 
 ## Allow access to public prototype methods
 
