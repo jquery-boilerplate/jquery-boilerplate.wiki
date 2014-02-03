@@ -14,3 +14,4 @@ Let us know here! It’s interesting to see what features others have come up wi
 * [Transe](https://github.com/yckart/jquery.transe.js) ([source](https://github.com/yckart/jquery.transe.js/blob/master/jquery.transe.js))
 * [jQuery RotatingNav](https://github.com/audreyr/rotatingnav) ([source] (https://github.com/audreyr/rotatingnav/blob/master/dist/jquery.rotatingnav.js))
 * [jQuery Rotatable](https://github.com/rocky-jaiswal/jquery-rotatable) ([source] (https://github.com/rocky-jaiswal/jquery-rotatable))
+* [Password Peekaboo](https://github.com/ianjmacintosh/jquery-password-peekaboo) ([source](https://github.com/ianjmacintosh/jquery-password-peekaboo/blob/master/src/jquery.password-peekaboo.js))
