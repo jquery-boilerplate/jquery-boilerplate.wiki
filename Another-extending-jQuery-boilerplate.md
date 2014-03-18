@@ -102,7 +102,7 @@
 
         // Is the first parameter an object (arg), or was omitted,
         // call Plugin.init( arg )
-        if (typeof arg === 'undefined' || typeof arg === 'object') {
+        if ( typeof arg === 'undefined' || typeof arg === 'object' ) {
 
             if ( typeof instance['init'] === 'function' ) {
                 instance.init( arg );
@@ -119,7 +119,7 @@
 
         } else {
 
-            $.error('Method ' + arg + ' does not exist on jQuery.' + pluginName);
+            $.error( 'Method ' + arg + ' does not exist on jQuery.' + pluginName );
 
         }
     };
