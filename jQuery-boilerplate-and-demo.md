@@ -3,6 +3,7 @@
 * Allow access to public prototype methods
 * This boilerplate will not use .each() for every method call, you should use .each() when you need
 * Allow re-init plugin, but only 1 instance will be created
+* This **_doesn't_** support chain, look like not so many people using plugin chain syntax.
 
 Here is a [working demo](http://jsbin.com/kaxulewo/1/edit), and if your want to use the old plugin style or comment, see [here](https://gist.github.com/SteelyWing/9438061)
 
