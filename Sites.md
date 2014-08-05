@@ -17,3 +17,4 @@ Let us know here! It’s interesting to see what features others have come up wi
 * [Password Peekaboo](https://github.com/ianjmacintosh/jquery-password-peekaboo) ([source](https://github.com/ianjmacintosh/jquery-password-peekaboo/blob/master/src/jquery.password-peekaboo.js))
 * [jQuery Scrollable Sticky](https://github.com/egeriis/jquery-scrollable-sticky)
 * [MetisMenu](https://github.com/onokumus/metisMenu)
+* [jQuery Loading Indicator](https://github.com/tobaiasjl/jquery.loading-indicator)
