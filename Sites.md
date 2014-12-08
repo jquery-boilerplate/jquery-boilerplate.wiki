@@ -18,3 +18,4 @@ Let us know here! It’s interesting to see what features others have come up wi
 * [jQuery Scrollable Sticky](https://github.com/egeriis/jquery-scrollable-sticky)
 * [MetisMenu](https://github.com/onokumus/metisMenu)
 * [jQuery Loading Indicator](https://github.com/tobaiasjl/jquery.loading-indicator)
+* [jQuery Debug CSS Animation](https://github.com/zehfernandes/jQuery.DebugCssAnimation)
