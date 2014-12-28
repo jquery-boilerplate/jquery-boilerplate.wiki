@@ -2,6 +2,7 @@
 
 Let us know here! It’s interesting to see what features others have come up with.
 
+* [Material Design Ripple Effect](https://github.com/grvcoelho/material-ripple-effect) ([source](https://github.com/grvcoelho/material-ripple-effect/blob/master/src/js/ripple.js))
 * [fbSelect](https://github.com/fatbattk/fbSelect) ([source](https://github.com/fatbattk/fbSelect/blob/master/src/jquery.fbs.js))
 * [hub.me](https://github.com/zenorocha/hub.me) ([source](https://github.com/zenorocha/hub.me/blob/master/scripts/hub.me.js))
 * [jQuery.awesomeCloud](https://github.com/indyarmy/jQuery.awesomeCloud.plugin) ([source](https://github.com/indyarmy/jQuery.awesomeCloud.plugin/blob/master/jquery.awesomeCloud-0.2.js))
