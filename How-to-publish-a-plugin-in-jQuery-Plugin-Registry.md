@@ -20,9 +20,8 @@ Feel free to follow this sample:
   "title": "jQuery Boilerplate",
   "description": "A jump-start for jQuery plugins development.",
   "keywords": [
-    "jquery",
-    "boilerplate",
-    "plugins"
+    "jquery-plugins",
+    "boilerplate"
   ],
   "version": "3.2.0",
   "author": {
