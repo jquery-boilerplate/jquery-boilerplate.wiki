@@ -21,3 +21,4 @@ Let us know here! It’s interesting to see what features others have come up wi
 * [MetisMenu](https://github.com/onokumus/metisMenu)
 * [jQuery Loading Indicator](https://github.com/tobaiasjl/jquery.loading-indicator)
 * [jQuery Debug CSS Animation](https://github.com/zehfernandes/jQuery.DebugCssAnimation)
+* [jQuery Autocomplete Light](https://github.com/yourlabs/jquery-autocomplete-light)
