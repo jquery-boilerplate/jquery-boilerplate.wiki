@@ -22,3 +22,4 @@ Let us know here! It’s interesting to see what features others have come up wi
 * [jQuery Loading Indicator](https://github.com/tobaiasjl/jquery.loading-indicator)
 * [jQuery Debug CSS Animation](https://github.com/zehfernandes/jQuery.DebugCssAnimation)
 * [jQuery Autocomplete Light](https://github.com/yourlabs/jquery-autocomplete-light)
+* [jQuery popSelect](https://github.com/kanakiyajay/popSelect/)
