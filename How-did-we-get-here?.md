@@ -98,7 +98,7 @@ This is a simple plugin that leverages `.height()` to return the height of the t
 
 ## Maintaining Chainability
 
-The previous example returns an integer value of the tallest div on the page, but often times the intent of a plugin is simply modify the collection of elements in some way, and pass them along to the next method in the chain. This is the beauty of jQuery's design and is one of the reasons jQuery is so popular. So to maintain chainability in a plugin, you must make sure your plugin returns the `this` keyword.
+The previous example returns an integer value of the tallest div on the page, but often times the intent of a plugin is simply to modify the collection of elements in some way, and pass them along to the next method in the chain. This is the beauty of jQuery's design and is one of the reasons jQuery is so popular. So to maintain chainability in a plugin, you must make sure your plugin returns the `this` keyword.
 
 ```javascript
 (function( $ ){
