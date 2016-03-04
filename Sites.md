@@ -24,3 +24,4 @@ Let us know here! It’s interesting to see what features others have come up wi
 * [jQuery Autocomplete Light](https://github.com/yourlabs/jquery-autocomplete-light)
 * [jQuery popSelect](https://github.com/kanakiyajay/popSelect/)
 * [jQuery SecretNav](https://github.com/jachinte/jquery.secretnav/)
+* [jQuery Weather](https://github.com/thiagosilr/jquery.weather)
