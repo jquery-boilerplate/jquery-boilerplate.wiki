@@ -25,3 +25,4 @@ Let us know here! It’s interesting to see what features others have come up wi
 * [jQuery popSelect](https://github.com/kanakiyajay/popSelect/)
 * [jQuery SecretNav](https://github.com/jachinte/jquery.secretnav/)
 * [jQuery Weather](https://github.com/thiagosilr/jquery.weather)
+* [jQuery announcement](https://github.com/baivong/announcement)
